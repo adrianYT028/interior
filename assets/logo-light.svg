@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AVM Interiors monogram">
+  <title>AVM Interiors</title>
+  <defs>
+    <linearGradient id="avm-gold-light" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c9a86a"/>
+      <stop offset="0.45" stop-color="#a9853f"/>
+      <stop offset="1" stop-color="#6f5529"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#avm-gold-light)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 4 60 25.5V60H4V25.5Z" stroke-width="3"/>
+    <path d="M32 14 51 28.5V51H13V28.5Z" stroke-width="1.4" opacity="0.75"/>
+    <path d="M17 50 32 19 47 50" stroke-width="3"/>
+    <path d="M23.5 36.5H40.5" stroke-width="2.2"/>
+    <path d="M24 50 32 33.5 40 50" stroke-width="2.2" opacity="0.9"/>
+  </g>
+</svg>

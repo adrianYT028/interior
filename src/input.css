@@ -1,0 +1,186 @@
+/* `source(none)` switches off Tailwind's automatic file discovery so the build
+   only ever scans the real site files — not scratch folders. */
+@import "tailwindcss" source(none);
+
+@source "../*.html";
+@source "../assets/js/*.js";
+
+/* Dark mode is driven by a `.dark` class on <html>, toggled by the header switch. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens — warm ivory / ink / champagne-gold palette
+   --------------------------------------------------------------------------- */
+:root {
+  --radius: 0.25rem;
+  --ink: oklch(19% 0.005 60);
+  --ivory: oklch(96.8% 0.008 85);
+  --background: oklch(96.8% 0.008 85);
+  --foreground: oklch(22% 0.006 60);
+  --card: oklch(98.5% 0.006 85);
+  --card-foreground: oklch(22% 0.006 60);
+  --popover: oklch(98.5% 0.006 85);
+  --popover-foreground: oklch(22% 0.006 60);
+  --primary: oklch(22% 0.006 60);
+  --primary-foreground: oklch(96.8% 0.008 85);
+  --secondary: oklch(93% 0.01 85);
+  --secondary-foreground: oklch(22% 0.006 60);
+  --muted: oklch(93% 0.01 85);
+  --muted-foreground: oklch(50% 0.012 70);
+  --accent: oklch(72% 0.11 82);
+  --accent-foreground: oklch(19% 0.005 60);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-foreground: oklch(98% 0 0);
+  --border: oklch(19% 0.005 60 / 0.12);
+  --input: oklch(19% 0.005 60 / 0.14);
+  --ring: oklch(72% 0.11 82);
+  --gold: oklch(74% 0.11 82);
+  --accent-ink: oklch(50% 0.09 72);
+}
+
+.dark {
+  --background: oklch(17% 0.004 60);
+  --foreground: oklch(95.5% 0.008 85);
+  --card: oklch(21% 0.005 60);
+  --card-foreground: oklch(95.5% 0.008 85);
+  --popover: oklch(21% 0.005 60);
+  --popover-foreground: oklch(95.5% 0.008 85);
+  --primary: oklch(95.5% 0.008 85);
+  --primary-foreground: oklch(17% 0.004 60);
+  --secondary: oklch(25% 0.005 60);
+  --secondary-foreground: oklch(95.5% 0.008 85);
+  --muted: oklch(25% 0.005 60);
+  --muted-foreground: oklch(68% 0.01 75);
+  --accent: oklch(78% 0.12 82);
+  --accent-foreground: oklch(17% 0.004 60);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-foreground: oklch(98% 0 0);
+  --border: oklch(95.5% 0.008 85 / 0.12);
+  --input: oklch(95.5% 0.008 85 / 0.16);
+  --ring: oklch(78% 0.12 82);
+  --gold: oklch(80% 0.12 82);
+  --accent-ink: oklch(82% 0.12 82);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+}
+
+/* Slowly rotating logo mark, used in the header and footer. */
+@keyframes spin-elegant {
+  0% {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.logo-spin {
+  perspective: 600px;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  animation: 8s linear infinite spin-elegant;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-spin {
+    animation: none;
+  }
+}
+
+/* Indeterminate loading sweep on the 360 tour splash. */
+@keyframes tour-load {
+  0% {
+    transform: translate(-100%);
+  }
+  to {
+    transform: translate(300%);
+  }
+}
+
+/* Very slow parallax drift on the Our Work hero image. */
+@keyframes hero-drift {
+  0% {
+    transform: scale(1.04) translate(0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.5%);
+  }
+}
+
+/* Scroll-reveal: elements start offset + transparent, `.is-visible` settles them. */
+.reveal {
+  transition-property: all;
+  transition-timing-function: var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+  transition-duration: 900ms;
+  transform: translateY(1.5rem);
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
