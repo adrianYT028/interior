@@ -36,8 +36,27 @@ and `scripts/` are deliberately left out.
 npm run dist         # -> dist/  (~13 MB, 43 files)
 ```
 
-Upload the contents of `dist/` to any static host — Cloudflare Pages, Netlify,
-Vercel, GitHub Pages, or plain cPanel hosting. There is nothing to configure.
+Upload the contents of `dist/` to any static host — Vercel, Cloudflare Pages,
+Netlify, GitHub Pages, or plain cPanel hosting.
+
+The full deploy pipeline is `npm run build && npm run dist`: Tailwind regenerates
+the stylesheet, then `dist/` is assembled. Both steps are Node-only, so no Python
+is needed on a build server.
+
+### Vercel
+
+`vercel.json` already sets this up — import the repo and it deploys as is:
+
+```json
+"buildCommand": "npm run build && npm run dist",
+"outputDirectory": "dist"
+```
+
+Without that config Vercel fails with *No Output Directory named "public" found*,
+because the site is not in a `public/` folder. If you configure the project from
+the dashboard instead of `vercel.json`, set the framework preset to **Other**,
+the build command to `npm run build && npm run dist`, and the output directory to
+`dist`.
 
 ### Cloudflare Pages (permanent)
 
@@ -136,11 +155,11 @@ or Netlify Forms can be wired into the same markup.
 
 ## Helper scripts
 
-Optional, for maintenance only:
-
-- `python3 scripts/fetch_assets.py` — re-downloads and re-processes the current
-  placeholder imagery (requires Python with Pillow).
+- `node scripts/build-dist.mjs` — assembles `dist/` (via `npm run dist`).
 - `python3 scripts/check_links.py` — checks every local `src`/`href` resolves.
+- `python3 scripts/fetch_assets.py` — re-downloads and re-processes the current
+  placeholder imagery (needs Python with Pillow). Local maintenance only; not
+  part of the deploy.
 
 ## Image credits
 

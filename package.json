@@ -2,13 +2,13 @@
   "name": "avm-interiors",
   "version": "1.0.0",
   "private": true,
-  "description": "AVM Interiors — luxury interior design studio website (Trivandrum, Kerala)",
+  "description": "AVM Interiors \u2014 luxury interior design studio website (Trivandrum, Kerala)",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./assets/css/site.css --minify",
     "dev": "tailwindcss -i ./src/input.css -o ./assets/css/site.css --watch",
-    "dist": "python3 scripts/build_dist.py",
+    "dist": "node scripts/build-dist.mjs",
     "serve": "python3 -m http.server 4173",
-    "serve:dist": "python3 scripts/build_dist.py && cd dist && python3 -m http.server 4173",
+    "serve:dist": "npm run dist && cd dist && python3 -m http.server 4173",
     "assets": "python3 scripts/fetch_assets.py"
   },
   "devDependencies": {
